@@ -50,4 +50,18 @@ export class Application {
         if (!data) return null;
         return new Application(data);
     }
+
+    async updateCurrentInterviewStep(stepId: number) {
+        this.currentInterviewStep = stepId;
+        await this.save();
+    }
+
+    static async findByCandidateId(candidateId: number): Promise<Application | null> {
+        const data = await prisma.application.findFirst({
+            where: { candidateId: candidateId },
+            orderBy: { applicationDate: 'desc' }
+        });
+        if (!data) return null;
+        return new Application(data);
+    }
 }

@@ -83,5 +83,20 @@ export class Position {
         if (!data) return null;
         return new Position(data);
     }
+
+    async getApplications() {
+        if (!this.id) {
+            throw new Error("Position ID is required to fetch applications.");
+        }
+        const applications = await prisma.application.findMany({
+            where: { positionId: this.id },
+            include: {
+                candidate: true,
+                interviewStep: true,
+                interviews: true
+            }
+        });
+        return applications;
+    }
 }
 
